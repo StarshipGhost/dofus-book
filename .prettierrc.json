@@ -1,0 +1,28 @@
+{
+  "trailingComma": "none",
+  "tabWidth": 2,
+  "semi": false,
+  "singleQuote": true,
+  "printWidth": 80,
+  "singleAttributePerLine": false,
+  "overrides": [
+    {
+      "files": "*.tsx",
+      "options": {
+        "singleAttributePerLine": false,
+        "printWidth": 130,
+        "tabWidth": 2,
+        "singleQuote": true
+      }
+    },
+    {
+      "files": "./src/components/*.tsx",
+      "options": {
+        "singleAttributePerLine": false,
+        "printWidth": 180,
+        "tabWidth": 2,
+        "singleQuote": true
+      }
+    }
+  ]
+}
