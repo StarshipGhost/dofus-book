@@ -1,5 +1,8 @@
 import axios from 'axios';
-const API_BASE_URL = 'http://localhost:3001/professions';
+const BASE_URL =
+  import.meta.env.PROD
+    ? "https://your-api-host-url.com"
+    : "http://localhost:3001";
 
 
 export type Ingredient = {id : string, name : string, quantity : number, img : string};
@@ -11,7 +14,7 @@ export type InputFormProps<T extends number | boolean> = {label: string, current
 export type FormProps = {professionForm : DropdownFormProps<string> , coefficientXPForm: DropdownFormProps<number>, levelForm: InputFormProps<number>, xpForm: InputFormProps<number>, bonusForm: InputFormProps<boolean>}
 
 const getProfessions = () : Promise<Profession[]> => {
-    const request = axios.get(API_BASE_URL)
+    const request = axios.get(BASE_URL)
     return request.then(response => {
         return response.data;
     })
